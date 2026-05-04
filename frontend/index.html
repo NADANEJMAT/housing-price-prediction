@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Housing Price Predictor</title>
+</head>
+<body>
+
+    <h2>Upload CSV to Predict Housing Prices</h2>
+
+    <input type="file" id="fileInput">
+    <button onclick="uploadFile()">Predict</button>
+
+    <h3>Results:</h3>
+    <pre id="output"></pre>
+
+    <img id="chart" width="600">
+
+    <script>
+        async function uploadFile() {
+            const fileInput = document.getElementById("fileInput").files[0];
+
+            let formData = new FormData();
+            formData.append("file", fileInput);
+
+            let response = await fetch("http://127.0.0.1:8000/predict", {
+                method: "POST",
+                body: formData
+            });
+
+            let data = await response.json();
+
+            document.getElementById("output").textContent = JSON.stringify(data.predictions.slice(0, 10), null, 2);
+
+            document.getElementById("chart").src = "prediction_chart.png?" + new Date().getTime();
+        }
+    </script>
+
+</body>
+</html>
